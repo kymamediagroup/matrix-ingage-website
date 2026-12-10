@@ -1,0 +1,31 @@
+server {
+    listen ${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Ensure WebP and standard image/media MIME types are properly declared
+    include /etc/nginx/mime.types;
+    types {
+        image/webp webp;
+        application/pdf pdf;
+    }
+
+    # Enable gzip compression for fast Cloud Run responses
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    # Cache static media & thumbnails aggressively
+    location ~* ^/(media|thumbnails)/ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
