@@ -5,6 +5,9 @@ COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 
 COPY index.html /usr/share/nginx/html/
 COPY presentation.html /usr/share/nginx/html/
+COPY presentation.css /usr/share/nginx/html/
+COPY presentation-player.js /usr/share/nginx/html/
+COPY presentation-data.js /usr/share/nginx/html/
 COPY media /usr/share/nginx/html/media
 COPY thumbnails /usr/share/nginx/html/thumbnails
 
